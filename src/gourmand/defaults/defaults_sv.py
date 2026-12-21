@@ -40,16 +40,17 @@ class Language(AbstractLanguage):
         "cuisine": [
             "Husmanskost",
             "Italienskt",
-            "Thai",
+            "Thailändskt",
             "Indiskt",
             "Spanskt",
-            "Asian/Vietnamese",
-            "Asian/Chinese",
-            "Asian/Japanese",
+            "Vietnamesiskt",
+            "Kinesiskt",
+            "Japanskt",
         ],
         "rating": ["Fantastiskt", "Utmärkt", "Bra", "Hyfsat", "Dåligt"],
         "source": [],
         "category": ["Efterrätt", "Förrätt", "Varmrätt", "Sallad", "Soppa", "Bröd"],
+        "yield_unit": ["portioner", "bitar", "glas", "deciliter", "liter", "kakor", "pajskal", "limpor"],
     }
 
     # In English, there are a heck of a lot of synonyms. This is a list
@@ -68,6 +69,13 @@ class Language(AbstractLanguage):
         ["palsternacka", "palsternackor"],
         ["gul lök", "gula lökar", "lök", "lökar"],
         ["gurka", "slanggurka"],
+        ["cocktailbär", "coctailbär"],
+        ["grynost", "cottage cheese", "keso"],
+        ["crème fraîche", "crème fraiche"],
+        ["paradiskorn", "paradiscorn"],
+        ["rucola", "ruccola"],
+        ["röd kaviar", "röd caviar"],
+        ["vinbärsgelé", "vinbärsgele"],
     ]
 
     # A DICTIONARY CONTAINING INGREDIENT KEYS AND NDBNO for the USDA
@@ -145,9 +153,9 @@ class Language(AbstractLanguage):
         ("citron", "citron", "Frukt och grönt"),
         ("citrongräs", "citrongräs", "Kryddor"),
         ("citronmeliss", "citronmeliss", "Kryddor"),
-        ("coctailbär", "coctailbär", "Torrvaror"),
-        ("cottage cheese", "cottage cheese", "Ost"),
-        ("crème fraiche", "crème fraiche", "Mejeri"),
+        ("cocktailbär", "cocktailbär", "Torrvaror"),
+        ("grynost", "grynost", "Ost"),
+        ("crème fraîche", "crème fraîche", "Mejeri"),
         ("curry", "curry", "Kryddor"),
         ("dadelpalm", "dadelpalm", "Frukt och grönt"),
         ("dansk körvel", "dansk körvel", "Kryddor"),
@@ -284,7 +292,7 @@ class Language(AbstractLanguage):
         ("papaya", "papaya", "Frukt och grönt"),
         ("paprika", "paprika", "Frukt och grönt"),
         ("paprikapulver", "paprikapulver", "Kryddor"),
-        ("paradiscorn", "paradiscorn", "Kryddor"),
+        ("paradiskorn", "paradiskorn", "Kryddor"),
         ("parakasein", "parakasein", "Ost"),
         ("parmesanost", "parmesanost", "Pålägg"),
         ("passionsfrukt", "passionsfrukt", "Frukt och grönt"),
@@ -312,7 +320,7 @@ class Language(AbstractLanguage):
         ("rosenböna", "rosenböna", "Frukt och grönt"),
         ("rosmarin", "rosmarin", "Kryddor"),
         ("rostbiff", "rostbiff", "Kött"),
-        ("ruccola", "ruccola", "Frukt och grönt"),
+        ("rucola", "rucola", "Frukt och grönt"),
         ("rullad", "rullad", "Kött"),
         ("rundpipig ost", "rundpipig ost", "Ost"),
         ("russin", "russin", "Frukt och grönt"),
@@ -325,7 +333,7 @@ class Language(AbstractLanguage):
         ("rättika", "rättika", "Frukt och grönt"),
         ("röda vinbär", "röda vinbär", "Frukt och grönt"),
         ("rödbeta", "rödbeta", "Frukt och grönt"),
-        ("röd caviar", "röd caviar", "Fisk"),
+        ("röd kaviar", "röd kaviar", "Fisk"),
         ("rött vin", "rött vin", "Vin och sprit"),
         ("saffran", "saffran", "Kryddor"),
         ("sallat", "sallat", "Frukt och grönt"),
@@ -374,7 +382,7 @@ class Language(AbstractLanguage):
         ("vatten", "vatten", "Vatten"),
         ("vetemjöl", "vetemjöl", "Torrvaror"),
         ("viltkött", "viltkött", "Kött"),
-        ("vinbärsgele", "vinbärsgele", "Torrvaror"),
+        ("vinbärsgelé", "vinbärsgelé", "Torrvaror"),
         ("vinruta", "vinruta", "Kryddor"),
         ("vinterkyndel", "vinterkyndel", "Kryddor"),
         ("vispgrädde", "vispgrädde", "Mejeri"),
@@ -391,7 +399,7 @@ class Language(AbstractLanguage):
         ("ärtor", "ärtor", "Frukt och grönt"),
         ("ättika", "ättika", "Torrvaror"),
         ("ölost", "ölost", "Ost"),
-        ("örtsalt", "örtsalt", "kryddor"),
+        ("örtsalt", "örtsalt", "Kryddor"),
     ]
 
     # THESE ARE STANDARD UNIT CONVERSIONS. You can simply translate unit names where
@@ -453,12 +461,12 @@ class Language(AbstractLanguage):
         ("tsk", ["tesked", "tsk", "teskedar"]),
         ("msk", ["matsked", "msk", "matskedar"]),
         ("krm", ["kryddmått", "krm"]),
-        ("ml", ["mililiter", "ml", "ml."]),
+        ("ml", ["milliliter", "ml", "ml.", "mililiter"]),
         ("cl", ["centiliter", "cl", "cl."]),
         ("dl", ["deciliter", "dl", "dl."]),
         ("l", ["liter", "l.", "lit.", "l"]),
         ("g", ["gram", "g.", "g"]),
-        ("mg", ["miligram", "mg.", "mg"]),
+        ("mg", ["milligram", "mg.", "mg", "miligram"]),
         ("kg", ["kilogram", "kg.", "kg", "kilo"]),
         # These names aren't really convertible, but we want them to
         # be recognized as units...
@@ -607,7 +615,18 @@ class Language(AbstractLanguage):
         12: ["tolv", "ett dussin"],
         20: ["tjugo", "ett tjog"],
         30: ["trettio"],
-        40: ["förtio"],
+        40: ["fyrtio", "förtio"],
         50: ["femtio"],
         60: ["sextio"],
     }
+
+    PLURALS = [
+        ("portion", "portioner"),
+        ("bit", "bitar"),
+        ("glas", "glas"),
+        ("deciliter", "deciliter"),
+        ("liter", "liter"),
+        ("kaka", "kakor"),
+        ("pajskal", "pajskal"),
+        ("limpa", "limpor"),
+    ]
