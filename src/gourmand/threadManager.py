@@ -27,13 +27,12 @@ import threading
 import time
 import traceback
 import webbrowser
-from gettext import ngettext
 from typing import Any
 
 from gi.repository import GLib, GObject, Gtk, Pango
 
 from gourmand.gtk_extras.dialog_extras import show_message
-from gourmand.i18n import _
+from gourmand.i18n import _, ngettext
 
 # _IdleObject etc. based on example John Stowers
 # <john.stowers@gmail.com>

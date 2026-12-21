@@ -1,6 +1,5 @@
 import re
 import threading
-from gettext import ngettext
 from pkgutil import get_data
 from typing import List, Set, Tuple
 
@@ -17,7 +16,7 @@ from gourmand.gglobals import DEFAULT_HIDDEN_COLUMNS, REC_ATTRS, gourmanddir, us
 from gourmand.gtk_extras import WidgetSaver, fix_action_group_importance, mnemonic_manager, ratingWidget
 from gourmand.gtk_extras import dialog_extras as de
 from gourmand.gtk_extras import treeview_extras as te
-from gourmand.i18n import _
+from gourmand.i18n import _, ngettext
 from gourmand.image_utils import load_pixbuf_from_resource
 from gourmand.importers.clipboard_importer import import_from_clipboard
 from gourmand.importers.importManager import ImportManager

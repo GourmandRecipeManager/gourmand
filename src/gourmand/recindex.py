@@ -1,9 +1,8 @@
-from gettext import ngettext
 from typing import List, Tuple, Union
 
 from gi.repository import Gdk, GdkPixbuf, GLib, GObject, Gtk, Pango
 
-from gourmand.i18n import _
+from gourmand.i18n import _, ngettext
 
 from . import Undo, convert
 from .backends.db import RecipeManager

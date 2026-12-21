@@ -1,6 +1,5 @@
 import math
 import xml.sax.saxutils
-from gettext import ngettext
 from io import BytesIO
 from typing import Dict, List, Optional, Tuple, Union
 
@@ -13,7 +12,7 @@ import gourmand.exporters.exporter as exporter
 from gourmand import convert, gglobals
 from gourmand.gtk_extras import cb_extras, optionTable
 from gourmand.gtk_extras import dialog_extras as de
-from gourmand.i18n import _
+from gourmand.i18n import _, ngettext
 from gourmand.prefs import Prefs
 
 from .page_drawer import PageDrawer

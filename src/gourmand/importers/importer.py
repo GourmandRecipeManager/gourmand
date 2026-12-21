@@ -1,4 +1,3 @@
-import gettext
 import os
 import re
 import time
@@ -7,7 +6,7 @@ import gourmand.gglobals
 import gourmand.gtk_extras.dialog_extras as de
 from gourmand import convert, image_utils
 from gourmand.gdebug import TimeAction, debug, print_timer_info
-from gourmand.i18n import _
+from gourmand.i18n import _, ngettext
 from gourmand.keymanager import KeyManager
 from gourmand.recipeManager import get_recipe_manager
 from gourmand.threadManager import SuspendableThread, Terminated
@@ -184,7 +183,7 @@ class Importer(SuspendableThread):
             servs = self.convert_str_to_num(self.rec["servings"])
             if servs is not None:
                 self.rec["yields"] = float(servs)
-                self.rec["yield_unit"] = gettext.ngettext("serving", "servings", int(servs))
+                self.rec["yield_unit"] = ngettext("serving", "servings", int(servs))
                 del self.rec["servings"]
             else:
                 self._move_to_instructions(self.rec, "servings")
