@@ -3,10 +3,9 @@ import locale
 import math
 import re
 from functools import cmp_to_key
-from gettext import ngettext
 from typing import Optional
 
-from gourmand.i18n import _
+from gourmand.i18n import _, ngettext
 
 from .defaults.defaults import lang as defaults
 from .gdebug import debug
@@ -118,6 +117,9 @@ class Converter:
         # ('centuries',[ngettext('century','centuries',n) for n in range(5)]),
         # ('millenia',[ngettext('millenium','millenia',n) for n in range(5)]),
     ]
+
+    # Keep English time units in imported recipes recognizable in other locales.
+    time_units = [(unit, names + [unit.removesuffix("s"), unit]) for unit, names in time_units]
 
     def __init__(self):
         self.create_conv_table()

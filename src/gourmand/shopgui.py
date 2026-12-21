@@ -3,7 +3,7 @@ import os
 import os.path
 import time
 
-from gi.repository import Gdk, GObject, Gtk
+from gi.repository import Gdk, GLib, GObject, Gtk
 
 from gourmand.i18n import _
 from gourmand.recipeManager import get_recipe_manager
@@ -292,7 +292,7 @@ class IngredientAndPantryList:
         tree.connect("drag_motion", self.on_drag_motion)
         tree.connect("drag_drop", self.on_drag_drop)
         renderer = Gtk.CellRendererText()
-        for n, t in [[0, "Item"], [1, "Amount"]]:
+        for n, t in [[0, _("Item")], [1, _("Amount")]]:
             col = Gtk.TreeViewColumn(t, renderer, text=n)
             col.set_resizable(True)
             tree.append_column(col)
@@ -620,7 +620,7 @@ class ShopGui(ShoppingList, plugin_loader.Pluggable, IngredientAndPantryList):
         add_label.show()
         self.add_box.pack_start(self.add_entry, True, True, 0)
         self.add_entry.show()
-        self.add_button = Gtk.Button.new_with_label("gtk-add")
+        self.add_button = Gtk.Button.new_with_mnemonic(GLib.dpgettext2("gtk30", "Stock label", "_Add"))
         self.add_box.pack_start(self.add_button, False, False, 0)
         self.add_button.show()
         self.add_entry.connect("activate", self.item_added)
@@ -640,8 +640,8 @@ class ShopGui(ShoppingList, plugin_loader.Pluggable, IngredientAndPantryList):
         self.cat_cbe.set_model(self.get_catmodel())
         self.cat_cbe.set_entry_text_column(0)
         self.cat_entry = self.cat_cbe.get_child()
-        self.cat_button = Gtk.Button.new_with_label("gtk-apply")
-        self.cat_label = Gtk.Label(label="_Category: ")
+        self.cat_button = Gtk.Button.new_with_mnemonic(GLib.dpgettext2("gtk30", "Stock label", "_Apply"))
+        self.cat_label = Gtk.Label(label=_("_Category:") + " ")
         self.cat_label.set_use_underline(True)
         self.cat_label.set_mnemonic_widget(self.cat_entry)
         comp = Gtk.EntryCompletion()

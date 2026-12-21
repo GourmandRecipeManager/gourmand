@@ -1,4 +1,3 @@
-from gettext import ngettext
 from pathlib import Path
 from typing import Any, Dict, Optional
 
@@ -8,7 +7,7 @@ from gourmand.convert import frac_to_float
 from gourmand.gtk_extras import WidgetSaver, mnemonic_manager, pageable_store
 from gourmand.gtk_extras import cb_extras as cb
 from gourmand.gtk_extras import dialog_extras as de
-from gourmand.i18n import _
+from gourmand.i18n import _, ngettext
 
 from . import keyEditorPluggable
 
@@ -494,7 +493,7 @@ class KeyEditor:
         else:
             # Do not translate bottom, top and total -- I use these fancy formatting
             # strings in case your language needs the order changed!
-            lab = _("Showing ingredients %(bottom)s to %(top)s of %(total)s" % locals())
+            lab = _("Showing ingredients %(bottom)s to %(top)s of %(total)s") % locals()
         self.showing_label.set_markup("<i>" + lab + "</i>")
 
 

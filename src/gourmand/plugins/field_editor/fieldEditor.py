@@ -1,4 +1,3 @@
-from gettext import ngettext
 from pkgutil import get_data
 
 from gi.repository import Gtk
@@ -6,7 +5,7 @@ from gi.repository import Gtk
 import gourmand.gglobals as gglobals
 from gourmand.gtk_extras import cb_extras as cb
 from gourmand.gtk_extras import dialog_extras as de
-from gourmand.i18n import _
+from gourmand.i18n import _, ngettext
 
 
 class FieldEditor:

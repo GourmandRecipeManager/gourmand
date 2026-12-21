@@ -1,5 +1,4 @@
 import re
-from gettext import ngettext
 from pkgutil import get_data
 
 import sqlalchemy
@@ -8,7 +7,7 @@ from gi.repository import GObject, Gtk, Pango
 import gourmand.backends.db
 import gourmand.gtk_extras.cb_extras as cb
 import gourmand.gtk_extras.pageable_store as pageable_store
-from gourmand.i18n import _
+from gourmand.i18n import _, ngettext
 
 
 class NutritionInfoIndex:
@@ -184,7 +183,7 @@ class NutritionInfoIndex:
         else:
             # Do not translate bottom, top and total -- I use these fancy formatting
             # strings in case your language needs the order changed!
-            lab = _("Showing ingredients %(bottom)s to %(top)s of %(total)s" % locals())
+            lab = _("Showing ingredients %(bottom)s to %(top)s of %(total)s") % locals()
         self.showing_label.set_markup("<i>" + lab + "</i>")
 
     def get_selected_ingredient(self, *args):

@@ -1,8 +1,6 @@
-import gettext
-
 import gourmand.plugin_loader as plugin_loader
 from gourmand.gtk_extras.dialog_extras import show_message, show_traceback
-from gourmand.i18n import _
+from gourmand.i18n import _, ngettext
 from gourmand.plugin import PrinterPlugin
 
 ERR_NO_PLUGIN_MSG = "To print, activate a plugin that provides printing, " "such as the 'Printing &amp; PDF export' plugin."
@@ -67,7 +65,7 @@ class PrintManager(plugin_loader.Pluggable):
         if len(recs) == 1:
             title = f'Print recipe "{recs[0].title}"'
         else:
-            title = gettext.ngettext("Print %s recipe", "Print %s recipes", len(recs)) % len(recs)
+            title = ngettext("Print %s recipe", "Print %s recipes", len(recs)) % len(recs)
         try:
             renderer(rd, recs, dialog_title=title, dialog_parent=parent, change_units=change_units, **kwargs)
         except Exception:
