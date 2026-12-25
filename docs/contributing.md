@@ -23,6 +23,15 @@ In general, the process for contributing code is:
 4. Do your changes, and when ready
 5. Push your changes to your forked repo and create a pull request.
 
+Please note that we reserve the right to directly close any pull requests which do not use and fill the provided template accordingly.
+
+## AI/LLM Policy
+
+* You are responsible for any of your changes. This means that for LLM-assisted changes, you should always be able to explain it in your own words.
+* All LLM-assisted contributions have to be marked as such.
+* All texts should be written by humans, especially comments.
+* Avoid bloated descriptions.
+
 ## Setting Up a Development Environment
 
 Fork and clone Gourmand.
