@@ -1,5 +1,4 @@
 import os
-import shutil
 import tempfile
 import xml.sax.saxutils
 import zipfile
@@ -17,6 +16,10 @@ class rec_to_mcb(XmlExporter):
     dtd_path = ""
     ALLOW_PLUGINS_TO_WRITE_NEW_FIELDS = True
     current_title = ""
+
+    def __init__(self, *args, picdir, **kwargs):
+        self.picdir = picdir
+        super().__init__(*args, **kwargs)
 
     def write_head(self):
         self.rec_el = self.create_element_with_attrs("recipe", {"id": self.r.id})
@@ -68,10 +71,10 @@ class rec_to_mcb(XmlExporter):
                 self.attrlist_el.appendChild(attr_el)
 
     def write_image(self, image: bytes):
-        # write image file to the temp directory
+        # write image file to the temp directory of this export
         self.current_title = sanitize_image_name(self.current_title)
         img_fname = f"{self.current_title}.png"
-        pic_fullpath = os.path.join(tempfile.gettempdir(), "images", img_fname)
+        pic_fullpath = os.path.join(self.picdir, img_fname)
 
         result = gourmand.image_utils.bytes_to_image(image)
         result.save(pic_fullpath)
@@ -138,13 +141,9 @@ class recipe_table_to_xml(exporter.ExporterMultirec, XmlExporter):
             self.outputfilename = str(out.name)
 
         # prepare temp directory for images
-        self.ostempdir_bck = tempfile.tempdir
-        dirname = tempfile.mkdtemp()
-        tempfile.tempdir = dirname
-        picdirname = os.path.join(dirname, "images")
-        if os.path.isdir(picdirname):
-            shutil.rmtree(picdirname)
-        os.mkdir(picdirname, 0o777)
+        self.tempdir = tempfile.TemporaryDirectory()
+        self.picdir = os.path.join(self.tempdir.name, "images")
+        os.mkdir(self.picdir)
 
         self.create_xmldoc()
         exporter.ExporterMultirec.__init__(
@@ -159,6 +158,7 @@ class recipe_table_to_xml(exporter.ExporterMultirec, XmlExporter):
                 "change_units": change_units,
                 "mult": mult,
                 "xmlDoc": self.xmlDoc,
+                "picdir": self.picdir,
                 "attr_order": (
                     "title",
                     "category",
@@ -182,7 +182,7 @@ class recipe_table_to_xml(exporter.ExporterMultirec, XmlExporter):
         # with any files present in the user's selected export dir.
         basename = os.path.basename(self.outputfilename)
         xml_basename = os.path.splitext(basename)[0] + ".xml"
-        xml_path = os.path.join(tempfile.gettempdir(), xml_basename)
+        xml_path = os.path.join(self.tempdir.name, xml_basename)
         with open(xml_path, "w", encoding="utf-8") as xml_ofi:
             self.xmlDoc.writexml(xml_ofi, newl="\n", addindent="\t", encoding="UTF-8")
 
@@ -190,9 +190,8 @@ class recipe_table_to_xml(exporter.ExporterMultirec, XmlExporter):
         myfile = zipfile.ZipFile(self.outputfilename, mode="w")
         try:
             myfile.write(xml_path, xml_basename, zipfile.ZIP_DEFLATED)
-            picdirname = os.path.join(tempfile.gettempdir(), "images")
-            for images in os.listdir(picdirname):
-                full_image_path = os.path.join(picdirname, images)
+            for images in os.listdir(self.picdir):
+                full_image_path = os.path.join(self.picdir, images)
                 if os.path.isfile(full_image_path):
                     myfile.write(full_image_path, os.path.join("images", os.path.basename(full_image_path)), zipfile.ZIP_DEFLATED)
         finally:
@@ -200,8 +199,7 @@ class recipe_table_to_xml(exporter.ExporterMultirec, XmlExporter):
             myfile.close()
 
         # cleanup temp dir
-        shutil.rmtree(tempfile.gettempdir())
-        tempfile.tempdir = self.ostempdir_bck
+        self.tempdir.cleanup()
 
 
 def quoteattr(str):
